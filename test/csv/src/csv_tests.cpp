@@ -1751,8 +1751,9 @@ TEST_CASE("quoted field at EOF")
     }
     SECTION("custom quote_escape_char at EOF")
     {
+        const auto escaped_expected = json::parse(R"([[1,"a\"b"]])");
         CHECK(csv::decode_csv<json>(std::string("1,\"New York, NY\""), custom_escape) == expected);
-        CHECK(csv::decode_csv<json>(std::string("1,\"a\\\"b\""), custom_escape) == json::parse(R"([[1,"a\"b"]])"));
+        CHECK(csv::decode_csv<json>(std::string("1,\"a\\\"b\""), custom_escape) == escaped_expected);
         CHECK(csv::decode_csv<json>(std::string("1,\"New York, NY\" \t"), custom_escape) == expected);
     }
     SECTION("empty and single quoted fields at EOF")
